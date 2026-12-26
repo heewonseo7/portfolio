@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="Yellow and cobalt sardine tin">
+  <path d="M19 3h24c7 0 11 4 11 11v37c0 7-4 11-11 11H19C12 62 8 58 8 51V14C8 7 12 3 19 3Z" fill="#A8BAD1" stroke="#2D63B2" stroke-width="2.4"/>
+  <rect x="11" y="6" width="40" height="52.5" rx="8" fill="#FFF0BC" stroke="#2D63B2" stroke-width="1.5"/>
+  <rect x="13.5" y="8.5" width="35" height="47.5" rx="6" fill="#E9BF58"/>
+  <path d="M20 8.5h2v47.5h-2c-4 0-6.5-2.6-6.5-6V14.5c0-3.5 2.5-6 6.5-6Z" fill="#2D63B2"/>
+  <path d="M19 11h24" stroke="#FFF8D7" stroke-width="1.5" stroke-linecap="round"/>
+  <g stroke="#2D63B2" stroke-linejoin="round" stroke-linecap="round">
+    <path d="M35.3 14c-6.6 3.9-9.2 12.4-8.1 21.1.6 5.2 3.1 9.5 5.7 12.1l-4.7 5.5 7-2.1 6.1 2.1-4-5.6c3.7-5.3 5.4-12.4 4.3-19.4-.8-6-3.5-11-6.3-13.7Z" fill="#FFF0BC" stroke-width="1.7"/>
+    <path d="M34.9 14.9c-6.2 5.5-8.5 12.8-7.3 20.9.5 3.5 1.7 6.5 3.7 9.1-.7-7.7-2-17.7 3.6-30Z" fill="#2D63B2" stroke="none"/>
+    <circle cx="37" cy="21" r="1.7" fill="#2D63B2" stroke="none"/>
+    <path d="M40.5 26.6c-1.4 1.4-3.8 1.7-5.1-.2M34.1 31l1.9 1.8m-2 3.6 2 1.4m-1.4 3.8 1.7 1.3" fill="none" stroke-width="1.3"/>
+  </g>
+  <path d="M17.7 19v28" stroke="#FFF0BC" stroke-width="1.4" stroke-linecap="round" stroke-dasharray="2.5 3"/>
+  <path d="M50 12h8" fill="none" stroke="#2D63B2" stroke-width="2.2" stroke-linecap="round"/>
+  <rect x="55.8" y="5.5" width="5.7" height="13" rx="2.85" fill="#FFF0BC" stroke="#2D63B2" stroke-width="1.8"/>
+</svg>

@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 72 72" role="img" aria-label="Hand-printed pool eight ball">
+  <defs>
+    <mask id="ball-carving" maskUnits="userSpaceOnUse" x="0" y="0" width="72" height="72">
+      <rect width="72" height="72" fill="#fff"/>
+      <path d="M13.1 22.6q4-7.4 13.5-10.5M11 27.3l-.5 3.4M56.5 54.3q-2.4 3.3-6.6 5.6" fill="none" stroke="#000" stroke-width="2" stroke-linecap="round"/>
+      <path d="M17 49l2 1-1 2-2-1ZM44 62l2-1 1 1-2 1ZM62 43l1-2 1 1-1 2ZM30 8l2-.5 1 1-2 .8Z" fill="#000"/>
+    </mask>
+  </defs>
+  <path fill="#292927" mask="url(#ball-carving)" d="M36 4.2q13.1-.5 23 9.1 9.3 9.3 8.9 22.7.3 13.6-9 22.4-9.3 9.7-22.6 9.2Q22.5 68 13.1 58.8 3.8 49.8 4.3 36.1 3.6 22.4 13.2 13.2 22.1 4 36 4.2Z"/>
+  <path fill="#FFFDF2" d="M38.1 18.4q7.2-.2 12 4.8 5 4.8 4.7 12.2.1 6.8-5 11.7-4.8 5.1-12 4.7-6.8.1-11.9-4.8-4.7-4.9-4.5-12.1-.4-6.8 4.7-11.7 4.8-4.8 12-4.8Z"/>
+  <g fill="none" stroke="#292927" stroke-linecap="round" stroke-linejoin="round" stroke-width="3.3">
+    <path d="M37.8 34.6c-3.6 0-6.1-2.4-6-5.4.1-3.3 2.6-5.2 6.1-5.1 3.7-.1 6 2.2 6 5.1.1 3.2-2.5 5.4-6.1 5.4Z"/>
+    <path d="M37.8 34.6c-4.3.1-6.8 2.7-6.7 6.1 0 3.9 2.9 5.9 6.9 5.7 4.1.1 6.8-2.2 6.8-5.8.1-3.6-2.8-6.1-7-6Z"/>
+  </g>
+</svg>
