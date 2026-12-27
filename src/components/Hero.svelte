@@ -1,6 +1,8 @@
 <script lang="ts">
   import { profile } from '../data/profile';
   import SocialLinks from './SocialLinks.svelte';
+
+  let plateAngle = $state(0);
 </script>
 
 <section>
@@ -42,7 +44,15 @@
     </div>
   </div>
 
-  <img class="plate" src="/illustrations/sardine-plate.svg" alt="" />
+  <button
+    class="plate"
+    type="button"
+    aria-label="Turn the sardine plate"
+    onclick={() => (plateAngle += 20)}
+    style:--plate-angle="{plateAngle}deg"
+  >
+    <img src="/illustrations/sardine-plate.svg" alt="" />
+  </button>
 
   <div class="activities">
     <h2>At Brown</h2>
@@ -162,10 +172,21 @@
 
   .plate {
     justify-self: end;
+    border: 0;
+    background: none;
+    padding: 0;
+    cursor: pointer;
+    rotate: var(--plate-angle);
     width: 15.5rem;
     max-width: none;
     margin-right: calc(-1 * var(--page-margin));
     translate: 18%;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .plate {
+      transition: rotate 450ms cubic-bezier(0.2, 0.7, 0.2, 1);
+    }
   }
 
   .activities {

@@ -1,32 +1,43 @@
 <script lang="ts">
   import { personalInterests } from '../data/personal';
-  import Carousel from './Carousel.svelte';
-  import Stamp from './Stamp.svelte';
+  import PhotoAlbum from './PhotoAlbum.svelte';
 </script>
 
-<section>
-  <div class="stamp">
-    <Stamp design="octopus" width="5.5rem" rotation={4} />
+<section aria-labelledby="personal-title">
+  <div class="heading">
+    <h2 id="personal-title">Outside of research</h2>
+    <img src="/illustrations/crab-wave-animated.svg" alt="" loading="lazy" />
   </div>
-  <h2>Outside of research</h2>
-  <Carousel items={personalInterests} />
+  <PhotoAlbum items={personalInterests} />
 </section>
 
 <style>
   section {
-    position: relative;
+    background: var(--color-background);
+    padding-bottom: calc(var(--space-section) / 2 + 1rem);
   }
 
-  .stamp {
-    position: absolute;
-    top: 2.5rem;
-    right: 22%;
-    display: none;
+  .heading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-s);
+    margin-bottom: var(--space-m);
   }
 
-  @media (min-width: 48rem) {
-    .stamp {
-      display: block;
+  h2 {
+    color: var(--color-vermilion);
+    margin: 0;
+  }
+
+  .heading img {
+    width: clamp(4rem, 8vw, 6.5rem);
+    rotate: -8deg;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .heading img {
+      content: url('/illustrations/crab.svg');
     }
   }
 </style>

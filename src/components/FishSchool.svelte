@@ -2,224 +2,215 @@
   import { onMount } from 'svelte';
   import { prefersReducedMotion } from 'svelte/motion';
 
-  interface Fish {
-    name: string;
-    file: string;
-    aspectRatio: string;
-    facesLeft: boolean;
-    left: number;
-    top: number;
-    width: number;
-    angle: number;
-    swayDuration: number;
-  }
+  let { compact = false }: { compact?: boolean } = $props();
 
-  // Positions and widths are percentages of the school's area.
-  const school: Fish[] = [
-    {
-      name: 'Mahi-mahi',
-      file: 'mahi-mahi',
-      aspectRatio: '500 / 256',
-      facesLeft: true,
-      left: 50,
-      top: 27,
-      width: 44,
-      angle: -3,
-      swayDuration: 5,
-    },
+  const fish = [
     {
       name: 'Striped bass',
       file: 'striped-bass',
-      aspectRatio: '506 / 250',
-      facesLeft: true,
-      left: 17,
-      top: 2,
-      width: 31,
-      angle: 3,
-      swayDuration: 4.2,
-    },
-    {
-      name: 'Parrotfish',
-      file: 'parrotfish',
-      aspectRatio: '490 / 260',
-      facesLeft: true,
-      left: 18,
-      top: 36,
-      width: 25,
-      angle: -5,
-      swayDuration: 3.6,
+      top: 12,
+      width: 15,
+      seconds: 34,
+      delay: -7,
+      flip: true,
     },
     {
       name: 'Red mullet',
       file: 'red-mullet',
-      aspectRatio: '484 / 228',
-      facesLeft: true,
-      left: 38,
-      top: 73,
-      width: 29,
-      angle: 2,
-      swayDuration: 4.6,
+      top: 53,
+      width: 13,
+      seconds: 38,
+      delay: -20,
+      flip: true,
     },
     {
       name: 'Queen triggerfish',
       file: 'queen-triggerfish',
-      aspectRatio: '488 / 364',
-      facesLeft: false,
-      left: 15,
-      top: 68,
-      width: 16,
-      angle: -3,
-      swayDuration: 3.2,
+      top: 18,
+      width: 10,
+      seconds: 42,
+      delay: -32,
+      flip: false,
+    },
+    {
+      name: 'Mahi-mahi',
+      file: 'mahi-mahi',
+      top: 48,
+      width: 18,
+      seconds: 40,
+      delay: -2,
+      flip: true,
     },
   ];
 
   let container: HTMLDivElement;
-  let isSwimming = $state(false);
+  let swimming = $state(false);
+  let paused = $state(false);
 
   onMount(() => {
-    const observer = new IntersectionObserver(
-      ([entry]) => {
-        isSwimming = entry.isIntersecting;
-      },
-      { threshold: 0.2 },
-    );
+    if (!('IntersectionObserver' in window)) {
+      swimming = true;
+      return;
+    }
+    const observer = new IntersectionObserver(([entry]) => {
+      swimming = entry.isIntersecting;
+    });
     observer.observe(container);
     return () => observer.disconnect();
   });
 
   function dartAway(event: MouseEvent & { currentTarget: HTMLButtonElement }) {
-    const fish = event.currentTarget;
-    const isDarting = fish
-      .getAnimations({ subtree: true })
-      .some((animation) => animation.id === 'dart');
-    if (isDarting || prefersReducedMotion.current) return;
+    if (prefersReducedMotion.current || paused) return;
+    const image = event.currentTarget.querySelector('img');
+    if (
+      !image ||
+      image.getAnimations().some((animation) => animation.id === 'dart')
+    )
+      return;
 
-    fish.querySelector('img')?.animate(
+    image.animate(
       [
-        { translate: '0', opacity: 1, easing: 'ease-in' },
-        { translate: '70% -30%', opacity: 0, offset: 0.25 },
-        { translate: '-30%', opacity: 0, offset: 0.6, easing: 'ease-out' },
+        { translate: '0', opacity: 1 },
+        { translate: '65% -20%', opacity: 0, offset: 0.25 },
+        { translate: '-30%', opacity: 0, offset: 0.65 },
         { translate: '0', opacity: 1 },
       ],
-      { id: 'dart', duration: 3600 },
+      { id: 'dart', duration: 1700, easing: 'ease-in-out' },
     );
   }
 </script>
 
-<div bind:this={container} class={{ swimming: isSwimming }}>
-  {#each school as fish (fish.file)}
+<div bind:this={container} class={{ compact, swimming: swimming && !paused }}>
+  {#each fish as item, i (item.file)}
     <button
       type="button"
+      class="fish"
       onclick={dartAway}
-      style:--left={fish.left}
-      style:top="{fish.top}%"
-      style:width="{fish.width}%"
+      style:--slot={i}
+      style:--fish-top="{item.top}%"
+      style:--fish-width="{item.width}%"
+      style:--lap="{item.seconds}s"
+      style:--delay="{item.delay}s"
+      aria-label={item.name}
     >
       <img
-        src="/illustrations/{fish.file}.svg"
+        src="/illustrations/{item.file}.svg"
         alt=""
         loading="lazy"
-        class={{ mirrored: fish.facesLeft }}
-        style:aspect-ratio={fish.aspectRatio}
-        style:--angle="{fish.angle}deg"
-        style:--sway="{fish.swayDuration}s"
+        class={{ flip: item.flip }}
       />
-      <span>{fish.name}</span>
+      <span>{item.name}</span>
     </button>
   {/each}
+  <button
+    type="button"
+    class="pause"
+    onclick={() => (paused = !paused)}
+    aria-label={paused ? 'Resume swimming fish' : 'Pause swimming fish'}
+    aria-pressed={paused}
+  >
+    {paused ? 'Play' : 'Pause'}
+  </button>
 </div>
 
 <style>
   div {
     position: relative;
     container-type: inline-size;
-    aspect-ratio: 16 / 10;
+    height: clamp(8rem, 15vw, 13rem);
+    overflow: hidden;
+  }
+
+  .compact {
+    height: clamp(7.5rem, 12vw, 10rem);
   }
 
   button {
-    position: absolute;
-    left: calc(var(--left) * 1%);
-    padding: 0;
+    font: inherit;
     border: 0;
-    background: none;
     cursor: pointer;
+    color: var(--color-accent);
+  }
+
+  .fish {
+    position: absolute;
+    top: var(--fish-top);
+    left: calc(6% + var(--slot) * 23%);
+    background: none;
+    padding: 0;
+    width: clamp(4.5rem, var(--fish-width), 8.5rem);
   }
 
   img {
     width: 100%;
-    rotate: var(--angle);
   }
 
-  .mirrored {
+  .flip {
     scale: -1 1;
   }
 
   span {
-    position: absolute;
-    top: 100%;
-    left: 50%;
-    translate: -50%;
-    color: var(--color-vermilion);
-    font-family: var(--font-display);
-    font-size: var(--text-small);
-    font-style: italic;
-    white-space: nowrap;
+    font: italic 0.8rem var(--font-menu);
+    display: block;
     opacity: 0;
-    transition: opacity 200ms;
-    pointer-events: none;
+    white-space: nowrap;
   }
 
-  button:hover span,
-  button:focus-visible span {
+  .fish:hover span,
+  .fish:focus-visible span {
     opacity: 1;
   }
 
+  .pause {
+    position: absolute;
+    bottom: 0.5rem;
+    right: 0.25rem;
+    background: transparent;
+    font-size: 0.75rem;
+    text-decoration: underline;
+    text-underline-offset: 0.2em;
+  }
+
   @media (prefers-reduced-motion: no-preference) {
-    button {
-      --lap: 32s;
-      --lap-start: -10cqw;
-      --lap-end: calc(
-        100cqw + max(var(--page-margin), (100vw - var(--width-page)) / 2)
-      );
-
-      /* The negative delay starts each fish near its resting position. */
-      animation: swim var(--lap) linear
-        calc(var(--lap) * (var(--left) + 10) / -130) infinite;
+    .fish {
+      left: 0;
+      animation: swim var(--lap) linear var(--delay) infinite paused;
     }
 
     img {
-      animation: sway var(--sway) ease-in-out infinite;
+      animation: sway 4s ease-in-out infinite paused;
     }
 
-    button,
-    img {
-      animation-play-state: paused;
-    }
-
-    .swimming button,
+    .swimming .fish,
     .swimming img {
       animation-play-state: running;
+    }
+
+    .fish:hover,
+    .fish:focus-visible {
+      animation-play-state: paused;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .pause {
+      display: none;
     }
   }
 
   @keyframes swim {
     from {
-      opacity: 0;
-      translate: calc(var(--lap-start) - var(--left) * 1cqw);
-    }
-
-    12% {
-      opacity: 1;
+      translate: -100% 0;
     }
 
     to {
-      translate: calc(var(--lap-end) - var(--left) * 1cqw);
+      translate: 100cqw 0;
     }
   }
 
   @keyframes sway {
     50% {
-      rotate: calc(var(--angle) - 2deg);
+      rotate: -2deg;
       transform: translateY(5%);
     }
   }

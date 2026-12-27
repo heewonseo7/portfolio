@@ -66,3 +66,10 @@
   --page-margin: clamp(1.25rem, 5vw, 4rem);
   --page-gutter: max(var(--page-margin), (100% - var(--width-page)) / 2);
 }
+
+:root {
+  --color-paper: #f9f6ec;
+  --color-sand: #f5edda;
+  --color-olive: #496650;
+  --color-olive-pale: #e9eee3;
+}

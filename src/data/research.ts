@@ -24,8 +24,8 @@ export const research: ResearchGroup = {
         'I built a closed-loop vibrotactile feedback system and am studying how supplementary sensory cues can support bimanual control through brain-computer interfaces.',
       media: {
         type: 'image',
-        src: '/media/research/placeholder.svg',
-        alt: 'Placeholder for a sensory feedback demonstration',
+        src: '/media/research/feedback-workflow.svg',
+        alt: 'Conceptual closed-loop tactile feedback workflow',
       },
     },
     {
@@ -35,8 +35,8 @@ export const research: ResearchGroup = {
         'Built a C-based simulator of multichannel neural recordings and a real-time streaming pipeline for testing brain-computer interface software.',
       media: {
         type: 'image',
-        src: '/media/research/placeholder.svg',
-        alt: 'Placeholder for a neural signal simulation demonstration',
+        src: '/media/research/signal-workflow.svg',
+        alt: 'Illustrative multichannel signal pipeline',
       },
     },
   ],

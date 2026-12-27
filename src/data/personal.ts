@@ -6,41 +6,44 @@ export interface PersonalInterest {
   media: Media;
 }
 
+// Sample photographs and copy; swap with personal images and captions.
 export const personalInterests: PersonalInterest[] = [
   {
-    title: 'Speedcubing',
-    caption: 'A sentence about speedcubing.',
-    media: {
-      type: 'image',
-      src: '/media/personal/speedcubing-placeholder.svg',
-      alt: 'Placeholder for a speedcubing photo',
-    },
-  },
-  {
     title: 'Cooking',
-    caption: 'A sentence about cooking.',
+    caption:
+      'I love cooking for friends, trying new recipes, and finding reasons to get everyone around a table.',
     media: {
       type: 'image',
-      src: '/media/personal/cooking-placeholder.svg',
-      alt: 'Placeholder for a cooking photo',
+      src: '/media/personal/cooking-sample.webp',
+      alt: 'Sample photograph of a plated meal',
     },
   },
   {
-    title: 'Another interest',
-    caption: 'A sentence about something else you enjoy.',
+    title: 'Speedcubing',
+    caption:
+      'An old hobby that has stuck with me, especially the challenge of solving a Megaminx a little faster.',
     media: {
       type: 'image',
-      src: '/media/personal/interest-placeholder.svg',
-      alt: 'Placeholder for a personal photo',
+      src: '/media/personal/cubing-sample.webp',
+      alt: 'Sample photograph of a colorful Megaminx puzzle',
     },
   },
   {
-    title: 'One more interest',
-    caption: 'A sentence about something else you enjoy.',
+    title: 'Billiards',
+    caption: 'One of my favorite ways to spend an evening with friends.',
     media: {
       type: 'image',
-      src: '/media/personal/interest-placeholder.svg',
-      alt: 'Placeholder for a personal photo',
+      src: '/media/personal/billiards-sample.webp',
+      alt: 'Sample photograph of a green billiards table',
+    },
+  },
+  {
+    title: 'Reading',
+    caption: 'A few books, a cup of coffee, and a quiet afternoon.',
+    media: {
+      type: 'image',
+      src: '/media/personal/reading-sample.webp',
+      alt: 'Sample photograph of books and coffee',
     },
   },
 ];

@@ -2,7 +2,8 @@
   import { prefersReducedMotion } from 'svelte/motion';
   import type { Media } from '../data/types';
 
-  let { media }: { media: Media } = $props();
+  let { media, thumbnail = false }: { media: Media; thumbnail?: boolean } =
+    $props();
 </script>
 
 {#if media.type === 'video'}
@@ -10,9 +11,9 @@
     src={media.src}
     poster={media.poster}
     aria-label={media.label}
-    autoplay={!prefersReducedMotion.current}
+    autoplay={!thumbnail && !prefersReducedMotion.current}
     preload="metadata"
-    controls
+    controls={!thumbnail}
     loop
     muted
     playsinline
