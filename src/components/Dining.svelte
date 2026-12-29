@@ -7,10 +7,9 @@
   let preview = $state<DinnerMenu | Dish>();
 </script>
 
-<section id="dining" aria-labelledby="dining-title">
+<div>
   <div class="intro">
     <div>
-      <h2 id="dining-title">At the table</h2>
       <p>
         My brother and I throw dinner parties together. We went all in on
         seafood in October. In November, we made duck à l’orange and lemon tart.
@@ -66,7 +65,7 @@
   </div>
 
   <DinnerPreview {preview} onclose={() => (preview = undefined)} />
-</section>
+</div>
 
 <style>
   .intro {
@@ -74,9 +73,6 @@
     align-items: center;
     justify-content: space-between;
     gap: 2rem;
-  }
-  h2 {
-    margin-bottom: 1.2rem;
   }
   .intro p {
     font-size: clamp(1rem, 1.5vw, 1.09rem);
@@ -113,7 +109,7 @@
   }
   .sheet {
     display: block;
-    width: clamp(8rem, 13.25vw, 9.75rem);
+    width: clamp(7.7rem, 11.3vw, 8.25rem);
     margin: 0 auto 1.2rem;
     box-shadow:
       0 0 0 1px #1a23340d,
@@ -129,8 +125,9 @@
     grid-template-columns: repeat(3, minmax(0, 1fr));
     align-items: start;
     gap: 1.6%;
-    margin-top: clamp(1.8rem, 3vw, 2.75rem);
-    font: italic clamp(1.12rem, 1.9vw, 1.4rem)/1.15 var(--font-menu);
+    margin: 1.5rem auto 0;
+    max-width: 58rem;
+    font: italic clamp(1.12rem, 1.85vw, 1.32rem)/1.15 var(--font-menu);
     text-wrap: balance;
   }
   img {

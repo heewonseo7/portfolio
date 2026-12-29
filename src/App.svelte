@@ -4,8 +4,6 @@
   import Research from './components/Research.svelte';
   import Projects from './components/Projects.svelte';
   import Personal from './components/Personal.svelte';
-  import Bookshelf from './components/Bookshelf.svelte';
-  import Dining from './components/Dining.svelte';
   import Footer from './components/Footer.svelte';
 </script>
 
@@ -16,7 +14,5 @@
   <Projects />
   <Research />
   <Personal />
-  <Bookshelf />
-  <Dining />
   <Footer />
 </main>

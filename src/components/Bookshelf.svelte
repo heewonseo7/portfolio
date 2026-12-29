@@ -2,8 +2,7 @@
   import { books } from '../data/books';
 </script>
 
-<section id="books" aria-labelledby="books-title">
-  <h2 id="books-title">My bookshelf</h2>
+<div>
   <p>
     I try to start a new book on every flight. These are four I keep thinking
     about.
@@ -26,12 +25,9 @@
       </li>
     {/each}
   </ul>
-</section>
+</div>
 
 <style>
-  h2 {
-    margin-bottom: 1rem;
-  }
   p {
     max-width: 65ch;
     font-size: clamp(1rem, 1.5vw, 1.09rem);
@@ -85,7 +81,7 @@
       transform: translateY(-0.32rem) rotate(-1.5deg);
     }
   }
-  @media (max-width: 40rem) {
+  @media (max-width: 46rem) {
     ul {
       grid-template-columns: 1fr 1fr;
       max-width: 26rem;

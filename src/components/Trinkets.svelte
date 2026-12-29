@@ -13,9 +13,9 @@
   />
   <a href="#projects" class="tin" aria-label="Selected projects"></a>
   <a href="#books" class="books" aria-label="My bookshelf"></a>
-  <a href="#personal" class="orb" aria-label="Pool"></a>
+  <a href="#pool" class="orb" aria-label="Pool"></a>
   <a href="#dining" class="cup" aria-label="At the table"></a>
-  <a href="#personal" class="puzzle" aria-label="My speedcubing story"></a>
+  <a href="#cubing" class="puzzle" aria-label="My speedcubing story"></a>
   <svg
     viewBox="0 0 2172 724"
     aria-hidden="true"

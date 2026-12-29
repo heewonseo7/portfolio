@@ -16,7 +16,8 @@ interface Profile {
   name: string;
   researchFocus: string;
   cubingStory: string;
-  competition: string;
+  wca: Link;
+  sponsor: Link;
   pool: string;
   experience: Experience[];
   contactLinks: ContactLink[];
@@ -27,8 +28,11 @@ export const profile: Profile = {
   researchFocus: 'I work on sensory feedback for brain-computer interfaces.',
   cubingStory:
     'My mom gave me a puzzle to keep me busy. Somehow I ended up spending nearly half my life speedcubing.',
-  competition:
-    'for the 2025 World Championships and surprised myself by winning bronze in Megaminx. I compete less these days, but I still love the excuse to travel and catch up with friends.',
+  wca: {
+    label: 'My WCA profile',
+    href: 'https://www.worldcubeassociation.org/persons/2017SEOH01',
+  },
+  sponsor: { label: 'SpeedCubeShop', href: 'https://speedcubeshop.com/' },
   pool: 'Back at Brown, I’m always up for a game of pool.',
   experience: [
     {
