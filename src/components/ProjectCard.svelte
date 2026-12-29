@@ -1,151 +1,102 @@
 <script lang="ts">
   import type { Project } from '../data/projects';
   import Media from './Media.svelte';
-
-  let {
-    project,
-    featured = false,
-    onpreview,
-  }: {
-    project: Project;
-    featured?: boolean;
-    onpreview: () => void;
-  } = $props();
+  let { project, onpreview }: { project: Project; onpreview: () => void } =
+    $props();
 </script>
 
-<article class={{ featured }}>
+<article>
   <button
     type="button"
-    class="frame"
+    class={project.backdrop}
     onclick={onpreview}
+    aria-haspopup="dialog"
     aria-label="Preview {project.title}"
   >
     <Media media={project.media} thumbnail />
-    <span class="preview-icon" aria-hidden="true">
-      <svg
-        viewBox="0 0 24 24"
-        fill="none"
-        stroke="currentColor"
-        stroke-width="1.7"
-      >
-        <path d="M9 4H4v5m11-5h5v5M4 15v5h5m11-5v5h-5" />
-      </svg>
-    </span>
   </button>
-  <div class="caption">
-    <p class="category">{project.category}</p>
-    <h3>{project.title}</h3>
-    <p>{project.description}</p>
-    {#if project.links.length}
-      <ul>
-        {#each project.links as link (link.label)}
-          <li>
-            <a href={link.href} target="_blank" rel="noreferrer">
-              {link.label}
-              <svg aria-hidden="true"><use href="/icons.svg#external" /></svg>
-            </a>
-          </li>
-        {/each}
-      </ul>
-    {/if}
-  </div>
+  <h3>{project.title}</h3>
+  <p>{project.description}</p>
 </article>
 
 <style>
   article {
-    min-width: 0;
-  }
-
-  .frame {
-    --media-ratio: 16 / 10;
     position: relative;
+    min-width: 0;
+    padding: 0.47rem 0.47rem 1.15rem;
+    border: 1px solid #e3e5eb;
+    border-radius: 0.88rem;
+    box-shadow: 0 2px 5px #1c285305;
+    --media-ratio: 40/21;
+  }
+  button {
     display: block;
     width: 100%;
-    padding: 0.35rem;
-    border: 1px solid #cfc5b2;
-    background: #fff;
-    cursor: zoom-in;
-    transition:
-      border-color 180ms,
-      box-shadow 180ms;
+    border: 0;
+    border-radius: 0.5rem;
+    overflow: hidden;
+    aspect-ratio: 5 / 3;
+    padding: 0 6.4%;
+    cursor: pointer;
   }
-
-  .frame:hover,
-  .frame:focus-visible {
-    border-color: var(--color-accent);
-    box-shadow: 0 3px 12px #55442b14;
+  .aurora {
+    background:
+      radial-gradient(ellipse 76% 104% at 105% 90%, #8ee0ef, transparent 74%),
+      radial-gradient(ellipse 55% 125% at 72% -20%, #efd2e8, transparent 75%),
+      linear-gradient(130deg, #c2cdff 0%, #8885df 54%, #c9e1f2 100%);
   }
-
-  .preview-icon {
+  .snow {
+    background:
+      radial-gradient(ellipse 83% 87% at 20% 12%, #edf5fe, transparent 74%),
+      linear-gradient(150deg, #c3d9f1, #aac2dd 62%, #e3effa);
+  }
+  button :global(img) {
+    border-radius: clamp(0.32rem, 0.65vw, 0.56rem);
+    box-shadow:
+      0 0 0 1px #ffffff61,
+      0 0.4rem 1.25rem -0.4rem #1f245748,
+      0 0.12rem 0.32rem #2228581f;
+  }
+  button::after {
     position: absolute;
-    right: 0.7rem;
-    bottom: 0.7rem;
-    display: grid;
-    place-items: center;
-    width: 2rem;
-    aspect-ratio: 1;
-    background: white;
-    color: var(--color-text);
-    border: 1px solid #d4cbb8;
-    font-size: 1.15rem;
-    line-height: 1;
+    content: '';
+    inset: 0;
   }
-
-  .preview-icon svg {
-    width: 1.15rem;
-    height: 1.15rem;
+  h3,
+  p {
+    margin-inline: 0.58rem;
   }
-
-  li a svg {
-    display: inline-block;
-    width: 0.85em;
-    height: 0.85em;
-    vertical-align: -0.08em;
-  }
-
-  .caption {
-    margin-top: var(--space-s);
-  }
-
-  .category {
-    color: var(--color-olive);
-    font-size: 0.76rem;
-    letter-spacing: 0.03em;
-  }
-
   h3 {
-    margin-block: 0.3rem 0.5rem;
+    margin-top: 1.05rem;
+    font-size: 1.14rem;
+    font-weight: 565;
+    letter-spacing: -0.023em;
   }
-
-  .caption > p:last-of-type {
+  p {
+    margin-top: 0.28rem;
+    color: var(--color-text-muted);
     font-size: 0.96rem;
-    line-height: 1.6;
+    line-height: 1.45;
+    letter-spacing: -0.012em;
   }
-
-  ul {
-    margin-top: var(--space-xs);
-    font-size: var(--text-small);
+  article:is(:hover, :focus-within) {
+    border-color: #c4cbdf;
+    box-shadow: 0 5px 15px #1a2b580a;
   }
-
-  @media (min-width: 54rem) {
-    .featured {
-      display: grid;
-      grid-template-columns: minmax(0, 1.55fr) minmax(0, 1fr);
-      gap: clamp(2rem, 5vw, 4rem);
-      align-items: center;
-      grid-column: 1 / -1;
+  article:is(:hover, :focus-within) h3 {
+    color: var(--color-accent);
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    article {
+      transition:
+        border-color 200ms,
+        box-shadow 200ms;
     }
-
-    .featured .caption {
-      margin-top: 0;
+    button :global(img) {
+      transition: transform 0.45s cubic-bezier(0.2, 0.68, 0.28, 1);
     }
-
-    .featured h3 {
-      font-size: clamp(2.4rem, 4vw, 3.25rem);
-    }
-
-    .featured .caption > p:last-of-type {
-      font-size: var(--text-body);
+    article:hover button :global(img) {
+      transform: scale(1.017);
     }
   }
 </style>

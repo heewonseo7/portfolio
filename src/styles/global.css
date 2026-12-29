@@ -24,6 +24,7 @@ body {
   font-family: var(--font-body);
   font-size: var(--text-body);
   line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
 }
 
 /* Sections span the viewport so backgrounds can reach its edges. */
@@ -32,21 +33,24 @@ main > * {
 }
 
 section {
-  padding-block: calc(var(--space-section) / 2);
+  padding-block: clamp(2.1rem, 4vw, 3.35rem);
 }
 
 h1,
 h2,
 h3 {
   font-family: var(--font-display);
-  font-weight: 400;
+  font-weight: 560;
+  letter-spacing: -0.03em;
   line-height: 1.15;
   text-wrap: balance;
 }
 
 h2 {
   margin-bottom: var(--space-l);
-  color: var(--color-accent);
+  color: var(--color-text);
+  font-weight: 500;
+  letter-spacing: -0.027em;
   font-size: var(--text-heading);
 }
 
@@ -72,10 +76,16 @@ a {
 }
 
 a:hover {
-  color: var(--color-vermilion);
+  color: #182690;
 }
 
 :focus-visible {
-  outline: 2px solid var(--color-vermilion);
+  outline: 2px solid var(--color-accent);
   outline-offset: 4px;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  html:focus-within {
+    scroll-behavior: smooth;
+  }
 }

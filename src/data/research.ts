@@ -1,43 +1,19 @@
-import type { Media } from './types';
-
-interface ResearchExperience {
+interface Study {
   title: string;
-  period: string;
   description: string;
-  media: Media;
+  href?: string;
 }
 
-interface ResearchGroup {
-  organization: string;
-  location: string;
-  experiences: ResearchExperience[];
-}
-
-export const research: ResearchGroup = {
-  organization: 'BrainGate',
-  location: 'Brown University · Providence, RI',
-  experiences: [
-    {
-      title: 'Sensory feedback for intracortical BCIs',
-      period: 'September 2026 – Present',
-      description:
-        'I built a closed-loop vibrotactile feedback system and am studying how supplementary sensory cues can support bimanual control through brain-computer interfaces.',
-      media: {
-        type: 'image',
-        src: '/media/research/feedback-workflow.svg',
-        alt: 'Conceptual closed-loop tactile feedback workflow',
-      },
-    },
-    {
-      title: 'Real-time neural signal simulation',
-      period: 'Summer 2026',
-      description:
-        'Built a C-based simulator of multichannel neural recordings and a real-time streaming pipeline for testing brain-computer interface software.',
-      media: {
-        type: 'image',
-        src: '/media/research/signal-workflow.svg',
-        alt: 'Illustrative multichannel signal pipeline',
-      },
-    },
-  ],
-};
+export const research: Study[] = [
+  {
+    title: 'Tactile feedback for brain-computer interfaces',
+    description:
+      'I built a neural signal simulator in C and a closed-loop tactile feedback system. I’m testing whether vibration cues help people control both hands.',
+  },
+  {
+    title: 'Universal Brain Models',
+    description:
+      'Can a decoder trained on EEG recordings work on MEG data? I’m studying how the same model represents these two kinds of brain signals.',
+    href: 'https://github.com/heewonseo7/UBM-shared-representational-geometry',
+  },
+];

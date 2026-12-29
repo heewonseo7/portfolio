@@ -43,7 +43,7 @@
           onclick={() => advance(-1)}
           aria-label="Previous photograph"
         >
-          ←
+          Previous
         </button>
         <span>{current + 1} / {items.length}</span>
         <button
@@ -51,7 +51,7 @@
           onclick={() => advance(1)}
           aria-label="Next photograph"
         >
-          →
+          Next
         </button>
       </div>
     </div>
@@ -62,15 +62,15 @@
   .album {
     display: grid;
     align-items: center;
-    gap: 1.5rem;
-    background: var(--color-olive-pale);
-    padding: clamp(1.25rem, 4vw, 2.5rem);
+    gap: clamp(2rem, 5vw, 4rem);
+    background: var(--color-background);
+    padding: 1rem 0.5rem;
   }
 
   .photograph {
     --media-ratio: 4 / 3;
     margin: 0;
-    background: #fffefa;
+    background: var(--color-background);
     padding: 0.65rem 0.65rem 0;
     rotate: -1.4deg;
     box-shadow: 0 2px 9px #38483a20;
@@ -112,7 +112,7 @@
     min-width: 0;
     padding: 0.2rem;
     border: 1px solid transparent;
-    background: #fffefa;
+    background: var(--color-background);
     color: var(--color-text);
     font: inherit;
     cursor: pointer;
@@ -140,7 +140,7 @@
   }
 
   .controls button {
-    width: 2.4rem;
+    padding-inline: 0.72rem;
     height: 2.4rem;
     border: 1px solid var(--color-olive);
     background: transparent;

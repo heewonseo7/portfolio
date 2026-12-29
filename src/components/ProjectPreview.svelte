@@ -14,92 +14,112 @@
   });
 </script>
 
-<dialog bind:this={dialog} {onclose} aria-labelledby="preview-title">
+<dialog
+  bind:this={dialog}
+  {onclose}
+  aria-labelledby="preview-title"
+  closedby="any"
+>
   {#if project}
-    <button
-      type="button"
-      class="close"
-      onclick={() => dialog.close()}
-      aria-label="Close project preview"
-    >
-      ×
-    </button>
+    <header>
+      <h2 id="preview-title">{project.title}</h2>
+      <button
+        type="button"
+        onclick={() => dialog.close()}
+        aria-label="Close project preview"
+      >
+        <svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true">
+          <path
+            d="M5 5L19 19M19 5L5 19"
+            stroke="currentColor"
+            stroke-width="1.7"
+          />
+        </svg>
+      </button>
+    </header>
     <div class="artwork">
       <Media media={project.media} />
     </div>
     <div class="copy">
       <p class="category">{project.category}</p>
-      <h2 id="preview-title">{project.title}</h2>
-      <p>{project.description}</p>
       <p>{project.detail}</p>
-      {#each project.links as link (link.label)}
-        <a href={link.href} target="_blank" rel="noreferrer">
-          {link.label}
-          <svg aria-hidden="true"><use href="/icons.svg#external" /></svg>
+      {#if project.link}
+        <a href={project.link.href} target="_blank" rel="noreferrer">
+          {project.link.label}
         </a>
-      {/each}
+      {/if}
     </div>
   {/if}
 </dialog>
 
 <style>
+  :global(html:has(dialog[open])) {
+    overflow: hidden;
+  }
   dialog {
-    width: min(92vw, 43rem);
-    max-height: 90dvh;
-    max-width: 100%;
+    width: min(92vw, 55rem);
+    max-height: 91dvh;
     padding: 0;
-    border: 1px solid #b7ad9c;
-    background: var(--color-paper);
+    border: 0;
+    border-radius: 0.75rem;
     color: var(--color-text);
+    background: white;
+    overscroll-behavior: contain;
   }
-
   dialog::backdrop {
-    background: #232a2ac2;
+    background: #111720b8;
   }
-
-  .close {
-    position: absolute;
-    top: 0.65rem;
-    right: 0.65rem;
-    z-index: 1;
+  header {
+    position: sticky;
+    top: 0;
     background: white;
-    color: var(--color-text);
-    border: 1px solid var(--color-frame);
-    width: 2.5rem;
-    aspect-ratio: 1;
-    font-size: 1.5rem;
-    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    padding: 0.62rem 1rem 0.62rem clamp(1.2rem, 4vw, 2rem);
   }
-
-  .artwork {
-    --media-ratio: 16 / 10;
-    --media-fit: contain;
-    background: white;
-  }
-
-  .copy {
-    padding: clamp(1.25rem, 4vw, 2rem);
-    display: grid;
-    gap: 0.65rem;
-  }
-
-  .category {
-    color: var(--color-olive);
-    font-size: var(--text-small);
-  }
-
   h2 {
+    font-size: clamp(1.2rem, 3vw, 1.6rem);
     margin: 0;
   }
-
+  button {
+    display: grid;
+    place-items: center;
+    border-radius: 50%;
+    background: white;
+    color: var(--color-text);
+    border: none;
+    width: 44px;
+    flex: none;
+    height: 44px;
+    cursor: pointer;
+  }
+  button:hover {
+    background: var(--color-accent-pale);
+  }
+  .artwork {
+    --media-ratio: auto;
+    --media-fit: contain;
+  }
+  .artwork :global(img) {
+    background: white;
+    max-height: 57dvh;
+  }
+  .copy {
+    padding: clamp(1.2rem, 4vw, 2rem);
+    display: grid;
+    gap: 0.55rem;
+  }
+  p {
+    max-width: 70ch;
+  }
+  .category {
+    color: var(--color-text-muted);
+    font-size: 0.9rem;
+  }
   a {
     justify-self: start;
-  }
-
-  a svg {
-    width: 0.85em;
-    height: 0.85em;
-    display: inline-block;
-    vertical-align: -0.08em;
+    font-weight: 550;
   }
 </style>

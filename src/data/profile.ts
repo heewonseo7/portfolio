@@ -4,43 +4,45 @@ interface ContactLink extends Link {
   icon: 'email' | 'linkedin' | 'github';
 }
 
-interface Activity {
-  description: string;
-  link?: Link;
-  icon?: string;
-}
-
 interface Experience {
-  introduction: string;
   link: Link;
+  logo: string;
+  role: string;
+  period: string;
   note?: string;
 }
 
 interface Profile {
   name: string;
-  education: string[];
-  interests: string[];
+  researchFocus: string;
+  cubingStory: string;
+  competition: string;
+  pool: string;
   experience: Experience[];
   contactLinks: ContactLink[];
-  brownActivities: Activity[];
 }
 
 export const profile: Profile = {
   name: 'Heewon Seo',
-  education: [
-    'Junior at Brown University',
-    'Applied Mathematics & Computer Science',
-  ],
-  interests: ['Intracortical Brain-Computer Interfaces', 'NeuroAI'],
+  researchFocus: 'I work on sensory feedback for brain-computer interfaces.',
+  cubingStory:
+    'My mom gave me a puzzle to keep me busy. Somehow I ended up spending nearly half my life speedcubing.',
+  competition:
+    'for the 2025 World Championships and surprised myself by winning bronze in Megaminx. I compete less these days, but I still love the excuse to travel and catch up with friends.',
+  pool: 'Back at Brown, I’m always up for a game of pool.',
   experience: [
     {
-      introduction: 'Currently at',
       link: { label: 'BrainGate', href: 'https://www.braingate.org/' },
+      logo: '/illustrations/braingate.png',
+      role: 'Student researcher',
+      period: 'Summer 2026 - Present',
     },
     {
-      introduction: 'Previously at',
       link: { label: 'SimCare', href: 'https://simcare.ai/' },
-      note: '(YC S24)',
+      logo: '/illustrations/simcare.png',
+      role: 'Software engineering intern',
+      period: 'Summer 2025',
+      note: 'YC S24',
     },
   ],
   contactLinks: [
@@ -51,16 +53,5 @@ export const profile: Profile = {
       icon: 'linkedin',
     },
     { label: 'GitHub', href: 'https://github.com/heewonseo7', icon: 'github' },
-  ],
-  brownActivities: [
-    {
-      description: 'Organizing',
-      link: { label: 'Hack@Brown', href: 'https://hackatbrown.org/' },
-    },
-    {
-      description: 'Leading',
-      link: { label: 'Brown Neurotech', href: 'https://brownneurotech.org/' },
-    },
-    { description: 'And playing pool', icon: '/illustrations/eight-ball.svg' },
   ],
 };

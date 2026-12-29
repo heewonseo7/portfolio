@@ -4,7 +4,8 @@
   import Research from './components/Research.svelte';
   import Projects from './components/Projects.svelte';
   import Personal from './components/Personal.svelte';
-  import TileBorder from './components/TileBorder.svelte';
+  import Bookshelf from './components/Bookshelf.svelte';
+  import Dining from './components/Dining.svelte';
   import Footer from './components/Footer.svelte';
 </script>
 
@@ -12,9 +13,10 @@
 
 <main>
   <Hero />
-  <Research />
   <Projects />
-  <TileBorder />
+  <Research />
   <Personal />
+  <Bookshelf />
+  <Dining />
   <Footer />
 </main>
