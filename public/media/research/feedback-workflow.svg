@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="440" viewBox="0 0 720 440" role="img" aria-labelledby="title">
+<title id="title">Conceptual diagram of closed-loop tactile feedback</title>
+<defs><marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="m0 0 10 5-10 5z" fill="#526c75"/></marker></defs>
+<rect width="720" height="440" fill="#f8faf9"/>
+<g stroke="#dce4df" stroke-width="1"><path d="M24 76h672M24 376h672"/></g>
+<g font-family="Arial,sans-serif" fill="#273c40">
+<text x="30" y="41" font-weight="600" font-size="21">Closed-loop sensory feedback</text>
+<text x="30" y="61" font-size="11" fill="#627278">Conceptual system diagram • not experimental data</text>
+</g>
+<g fill="white" stroke="#c3d1cc" stroke-width="1.5"><rect x="30" y="105" width="185" height="168" rx="8"/><rect x="267" y="105" width="185" height="168" rx="8"/><rect x="504" y="105" width="185" height="168" rx="8"/></g>
+<g fill="none" stroke="#376b91" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+<path d="M72 166q8-23 18 0t17 0 16 0 17 0 17 0 18 0" opacity=".8"/><path d="M72 183q8-16 18 0t17 0 16 0 17 0 17 0 18 0" opacity=".6"/><path d="M72 200q8-8 18 0t17 0 16 0 17 0 17 0 18 0" opacity=".4"/>
+<rect x="310" y="137" width="99" height="70" rx="4"/><path d="M320 194l24-23 16 12 22-35 17 10"/><path d="M333 217h53M359 207v10"/>
+<circle cx="596" cy="173" r="34" stroke="#b55343"/><circle cx="596" cy="173" r="21" stroke="#b55343" opacity=".7"/><circle cx="596" cy="173" r="7" fill="#b55343" stroke="none"/><path d="M548 176q-8-13 0-26m96 0q8 13 0 26" stroke="#b55343"/>
+</g>
+<g font-family="Arial,sans-serif" fill="#273c40" text-anchor="middle"><text x="122" y="240" font-size="15" font-weight="600">Neural signals</text><text x="359" y="240" font-size="15" font-weight="600">Virtual task</text><text x="596" y="240" font-size="15" font-weight="600">Tactile feedback</text><text x="359" y="344" font-size="13" fill="#526c75">Feedback based on task state</text></g>
+<g stroke="#526c75" stroke-width="1.7" fill="none" marker-end="url(#arrow)"><path d="M219 184h43"/><path d="M456 184h43"/><path d="M596 278v40H122v-40"/></g>
+</svg>

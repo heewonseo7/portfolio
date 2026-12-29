@@ -1,55 +1,55 @@
 <script lang="ts">
-  import { profile } from '../data/profile';
-  import FishSchool from './FishSchool.svelte';
   import SocialLinks from './SocialLinks.svelte';
-  import Stamp from './Stamp.svelte';
+  import { profile } from '../data/profile';
 </script>
 
 <footer>
   <div>
-    <div class="heading">
-      <h2>Thanks for stopping by!</h2>
-      <Stamp design="crab" width="clamp(5rem, 7vw, 6rem)" rotation={7} />
-    </div>
-    <p>
-      I'm always looking for new research opportunities, interesting projects,
-      and people to learn from. Feel free to reach out -- I'd love to chat!
-    </p>
-    <SocialLinks />
-    <p class="copyright">© {new Date().getFullYear()} {profile.name}</p>
+    <a class="email" href={profile.contactLinks[0].href}>
+      {profile.contactLinks[0].href.replace('mailto:', '')}
+    </a>
+    <p>© {new Date().getFullYear()} {profile.name}</p>
   </div>
-  <FishSchool />
+  <SocialLinks />
 </footer>
 
 <style>
   footer {
-    display: grid;
-    gap: var(--space-m) var(--space-l);
-    padding-block: var(--space-m) var(--space-l);
-    overflow: clip;
-  }
-
-  .heading {
     display: flex;
-    align-items: center;
-    gap: var(--space-m);
-    margin-bottom: var(--space-s);
+    align-items: flex-start;
+    gap: 1.5rem;
+    padding-block: clamp(1.5rem, 3vw, 2.1rem) clamp(2.8rem, 6vw, 5rem);
+    justify-content: space-between;
   }
-
-  h2 {
-    margin-bottom: 0;
+  a {
+    color: var(--color-text);
+    font-weight: 535;
+    letter-spacing: -0.018em;
+    text-decoration-color: #c0c8d3;
+    text-decoration-thickness: 1px;
   }
-
-  .copyright {
-    margin-top: var(--space-s);
+  a:hover {
+    color: var(--color-accent);
+    text-decoration-color: currentColor;
+  }
+  .email {
+    font-size: 1.16rem;
+  }
+  p {
     color: var(--color-text-muted);
-    font-size: var(--text-small);
+    font-size: 0.88rem;
+    margin-top: 0.5rem;
   }
-
-  @media (min-width: 60rem) {
+  @media (max-width: 32rem) {
     footer {
-      grid-template-columns: 5fr 6fr;
-      align-items: center;
+      display: grid;
+      gap: 0.42rem;
+    }
+    div {
+      display: contents;
+    }
+    p {
+      grid-row: 3;
     }
   }
 </style>

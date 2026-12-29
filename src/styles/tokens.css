@@ -33,26 +33,26 @@
 
 :root {
   --color-background: #ffffff;
-  --color-text: #30322d;
+  --color-text: #1b1c20;
   --color-text-muted: #5c616b;
-  --color-accent: #2d63b2;
+  --color-accent: #1933cf;
   --color-accent-pale: #e4e9f5;
-  --color-divider: #dfdbcf;
+  --color-divider: #e2e6eb;
   --color-frame: #d6d3ca;
   --color-yellow: #e8b84d;
   --color-vermilion: #c74636;
 
-  --font-display: 'Fraunces', Georgia, serif;
+  --font-display: var(--font-body);
   --font-menu: 'EB Garamond', Garamond, Georgia, serif;
   --font-body: 'DM Sans', system-ui, sans-serif;
 
   --text-small: 0.9375rem;
-  --text-body: 1.0625rem;
+  --text-body: 1rem;
   --text-entry-title: 1.25rem;
   --text-lead: 1.1875rem;
   --text-subheading: 1.625rem;
-  --text-title: 1.5rem;
-  --text-heading: clamp(2rem, 1.5rem + 2vw, 2.75rem);
+  --text-title: 1.375rem;
+  --text-heading: clamp(1.8rem, 3.2vw, 2.25rem);
   --text-name: clamp(2.25rem, 1.1rem + 6vw, 4.75rem);
 
   --space-xs: 0.5rem;
@@ -65,4 +65,11 @@
   --width-text: 38rem;
   --page-margin: clamp(1.25rem, 5vw, 4rem);
   --page-gutter: max(var(--page-margin), (100% - var(--width-page)) / 2);
+}
+
+:root {
+  --color-paper: #ffffff;
+  --color-sand: #f5edda;
+  --color-olive: #244672;
+  --color-olive-pale: #e9eee3;
 }

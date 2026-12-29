@@ -1,43 +1,56 @@
 <script lang="ts">
-  import { onMount } from 'svelte';
-  import { cubicInOut } from 'svelte/easing';
   import { prefersReducedMotion } from 'svelte/motion';
-  import { fly } from 'svelte/transition';
+  import tin from '../../public/illustrations/royal-tin.svg?raw';
 
-  const animationSource = '/illustrations/sardine-tin.svg';
-  // The SVG loops every 3800ms, so the slide must finish before then.
-  const animationDuration = 2800;
-  const slideDuration = 700;
-
-  // A cached SVG can resume mid-animation on reload; a unique URL restarts it.
-  const uncachedSource = `${animationSource}?${Date.now()}`;
-
-  let isVisible = $state(!prefersReducedMotion.current);
+  let visible = $state(!window.location.hash);
 
   function dismiss() {
-    isVisible = false;
+    visible = false;
   }
 
-  onMount(() => {
-    const timer = setTimeout(dismiss, animationDuration);
-    return () => clearTimeout(timer);
-  });
+  function open(overlay: HTMLDivElement) {
+    const svg = overlay.querySelector('svg');
+    if (!svg?.setCurrentTime || !overlay.animate) {
+      dismiss();
+      return;
+    }
+
+    // The lid winds from 0.47 to 1.93 seconds on the local SVG timeline.
+    // Keep a little stillness on both ends, without waiting for an image fetch.
+    svg.setCurrentTime(0.1);
+    const retreat = svg.animate(
+      [
+        { transform: 'none', opacity: 1 },
+        { transform: 'translateY(-5%) scale(.96)', opacity: 0 },
+      ],
+      { delay: 2040, duration: 290, easing: 'ease-in', fill: 'forwards' },
+    );
+    const reveal = overlay.animate([{ opacity: 1 }, { opacity: 0 }], {
+      delay: 2150,
+      duration: 330,
+      easing: 'ease-out',
+      fill: 'forwards',
+    });
+    reveal.onfinish = dismiss;
+    const events = new AbortController();
+    for (const type of ['wheel', 'keydown', 'pointerdown']) {
+      window.addEventListener(type, dismiss, {
+        passive: true,
+        signal: events.signal,
+      });
+    }
+    return () => {
+      events.abort();
+      retreat.cancel();
+      reveal.cancel();
+    };
+  }
 </script>
 
-<svelte:window onkeydown={dismiss} onpointerdown={dismiss} onwheel={dismiss} />
-
-{#if isVisible}
-  <div
-    class="intro"
-    aria-hidden="true"
-    out:fly={{
-      y: '-100%',
-      opacity: 1,
-      duration: slideDuration,
-      easing: cubicInOut,
-    }}
-  >
-    <img src={uncachedSource} alt="" onerror={dismiss} />
+{#if visible && !prefersReducedMotion.current}
+  <div class="intro" aria-hidden="true" {@attach open}>
+    <!-- Trusted illustration from this repository. -->
+    {@html tin}
   </div>
 {/if}
 
@@ -45,13 +58,13 @@
   .intro {
     position: fixed;
     inset: 0;
-    z-index: 1;
+    z-index: 10;
     display: grid;
     place-items: center;
     background: var(--color-background);
   }
-
-  img {
-    width: min(80vw, 20rem);
+  .intro :global(svg) {
+    width: min(78vw, 25rem, 90svh);
+    height: auto;
   }
 </style>

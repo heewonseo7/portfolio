@@ -1,116 +1,132 @@
 <script lang="ts">
+  import { profile } from '../data/profile';
   import { research } from '../data/research';
-  import Media from './Media.svelte';
-  import Stamp from './Stamp.svelte';
 </script>
 
-<section>
-  <div class="tin-stamp">
-    <Stamp design="sardine-tin" width="6.25rem" rotation={6} />
-  </div>
-  <div class="sardines-stamp">
-    <Stamp design="sardines" width="7.5rem" rotation={-5} />
-  </div>
-
-  <h2>
-    Research
-    <img src="/illustrations/scallop-vermilion.svg" alt="" />
-  </h2>
-
-  <h3>{research.organization}</h3>
-  <p class="location">{research.location}</p>
-
-  {#each research.experiences as experience (experience.title)}
-    <article>
-      <div>
-        <p class="period">{experience.period}</p>
-        <h4>{experience.title}</h4>
-        <p>{experience.description}</p>
-      </div>
-      <Media media={experience.media} />
-    </article>
-  {/each}
-</section>
+<div class="work">
+  <section id="experience" aria-labelledby="experience-title">
+    <h2 id="experience-title">Experience</h2>
+    <ul>
+      {#each profile.experience as job (job.link.href)}
+        <li class="position">
+          <div class="logo">
+            <img src={job.logo} alt="" loading="lazy" />
+          </div>
+          <div>
+            <h3>{job.role}</h3>
+            <a class="company" href={job.link.href}>
+              {job.link.label}{job.note ? ' (' + job.note + ')' : ''}
+            </a>
+            <p class="period">{job.period}</p>
+          </div>
+        </li>
+      {/each}
+    </ul>
+  </section>
+  <section id="research" aria-labelledby="research-title">
+    <h2 id="research-title">Research</h2>
+    <ul>
+      {#each research as study (study.title)}
+        <li>
+          <h3>
+            {#if study.href}
+              <a href={study.href} target="_blank" rel="noreferrer">
+                {study.title}
+              </a>
+            {:else}
+              {study.title}
+            {/if}
+          </h3>
+          <p>{study.description}</p>
+        </li>
+      {/each}
+    </ul>
+  </section>
+</div>
 
 <style>
-  section {
-    position: relative;
-  }
-
-  .tin-stamp,
-  .sardines-stamp {
-    position: absolute;
-    display: none;
-  }
-
-  .tin-stamp {
-    top: 4rem;
-    right: 17%;
-  }
-
-  .sardines-stamp {
-    bottom: calc(var(--space-section) / 2 + 3.5rem);
-    left: 32%;
-  }
-
-  h2 {
-    display: flex;
-    align-items: center;
-    gap: 0.75rem;
-    margin-bottom: var(--space-m);
-  }
-
-  h2 img {
-    width: 1em;
-    aspect-ratio: 445 / 408;
-  }
-
-  .location {
-    margin-top: 0.25rem;
-    color: var(--color-text-muted);
-    font-size: var(--text-small);
-  }
-
-  article {
-    --media-fit: contain;
-
+  .work {
     display: grid;
-    gap: var(--space-m) var(--space-l);
-    padding-block: var(--space-m);
+    grid-template-columns: 40fr 60fr;
+    column-gap: clamp(2rem, 5vw, 4rem);
+  }
+  h2 {
+    margin-bottom: clamp(1.5rem, 3vw, 2.1rem);
+  }
+  ul {
+    display: grid;
+    gap: 1.9rem;
+  }
+  .position {
+    display: grid;
+    grid-template-columns: clamp(3.4rem, 5vw, 4rem) 1fr;
+    gap: clamp(0.9rem, 1.6vw, 1.25rem);
+    align-items: start;
+  }
+  .logo {
+    display: grid;
+    place-items: center;
+    margin-top: 0.15rem;
+    aspect-ratio: 1;
+    border-radius: 0.42rem;
+  }
+  .logo img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    border-radius: inherit;
+  }
+  h3 {
+    font-size: 1.16rem;
+    line-height: 1.3;
+    letter-spacing: -0.022em;
   }
 
-  article + article {
-    border-top: 1px solid var(--color-divider);
+  a {
+    text-decoration-color: #c6cbd4;
+    text-decoration-thickness: 1px;
+    color: inherit;
   }
-
+  a:hover {
+    color: var(--color-accent);
+    text-decoration-color: currentColor;
+  }
+  p {
+    margin-top: 0.44rem;
+    line-height: 1.55;
+    color: #42474f;
+    letter-spacing: -0.012em;
+  }
+  .position h3 {
+    font-size: 1.12rem;
+    font-weight: 620;
+    letter-spacing: -0.018em;
+  }
+  .company {
+    display: inline-block;
+    text-decoration: none;
+    margin-top: 0.14rem;
+    line-height: 1.42;
+    letter-spacing: -0.012em;
+  }
+  .company:hover {
+    text-decoration: underline;
+  }
   .period {
-    color: var(--color-vermilion);
-    font-family: var(--font-display);
-    font-style: italic;
+    margin-top: 0.04rem;
+    color: var(--color-text-muted);
+    font-size: 0.94rem;
+    line-height: 1.45;
   }
-
-  h4 {
-    margin: 0.25rem 0 0.75rem;
-    font-size: var(--text-entry-title);
-    font-weight: 500;
-    line-height: 1.35;
-    text-wrap: balance;
-  }
-
-  @media (min-width: 48rem) {
-    article {
-      grid-template-columns: 1fr 1fr;
-      padding-block: 3rem;
+  @media (max-width: 49rem) {
+    .work {
+      grid-template-columns: 1fr;
     }
-
-    .tin-stamp {
-      display: block;
+    ul {
+      gap: 1.55rem;
     }
-  }
-
-  @media (min-width: 70rem) {
-    .sardines-stamp {
-      display: block;
+    section + section {
+      padding-top: 1.4rem;
     }
   }
 </style>

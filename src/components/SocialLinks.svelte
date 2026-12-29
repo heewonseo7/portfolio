@@ -1,34 +1,48 @@
 <script lang="ts">
   import { profile } from '../data/profile';
+
+  let { includeEmail = false }: { includeEmail?: boolean } = $props();
 </script>
 
-<ul>
-  {#each profile.contactLinks as link (link.label)}
-    <li>
-      <a href={link.href} target="_blank" aria-label={link.label}>
-        <svg aria-hidden="true">
+<nav aria-label={includeEmail ? 'Contact' : 'Social profiles'}>
+  {#each profile.contactLinks as link (link.icon)}
+    {#if includeEmail || link.icon !== 'email'}
+      <a
+        href={link.href}
+        aria-label={link.label}
+        title={link.label}
+        target={link.icon === 'email' ? undefined : '_blank'}
+        rel="noreferrer"
+      >
+        <svg aria-hidden="true" width="22" height="22">
           <use href="/icons.svg#{link.icon}" />
         </svg>
       </a>
-    </li>
+    {/if}
   {/each}
-</ul>
+</nav>
 
 <style>
-  ul {
+  nav {
     display: flex;
-    gap: var(--space-xs);
-    margin: var(--space-s) 0 0 calc(-1 * var(--space-xs));
+    gap: 0.28rem;
+    margin-inline: -0.68rem;
   }
-
   a {
-    display: block;
-    padding: var(--space-xs);
-    transition: color 150ms;
+    display: grid;
+    place-items: center;
+    width: 2.75rem;
+    height: 2.75rem;
+    color: var(--color-text);
+    border-radius: 0.45rem;
   }
-
-  svg {
-    width: 1.5rem;
-    height: 1.5rem;
+  a:hover,
+  a:focus-visible {
+    color: var(--color-accent);
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    a {
+      transition: color 150ms;
+    }
   }
 </style>

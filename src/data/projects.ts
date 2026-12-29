@@ -1,64 +1,48 @@
 import type { Link, Media } from './types';
 
-interface ProjectLink extends Link {
-  icon: 'github' | 'external';
-}
-
 export interface Project {
   title: string;
+  backdrop: 'aurora' | 'snow';
+  category: string;
   description: string;
+  detail: string;
   media: Media;
-  links: ProjectLink[];
+  link?: Link;
 }
 
 export const projects: Project[] = [
   {
-    title: 'First project',
-    description: 'One or two sentences on what it does and why you made it.',
+    title: 'Brown Neurotech',
+    backdrop: 'aurora',
+    category: 'Neurotechnology',
+    description: 'Workshops, projects, and research at Brown.',
+    detail:
+      'I lead Brown Neurotech. Our site brings together workshops, student projects, and a reading group for people looking for a way into neurotechnology.',
     media: {
       type: 'image',
-      src: '/media/projects/gostop.png',
-      alt: 'GoStop project cover',
+      src: '/media/projects/brown-neurotech.jpg',
+      alt: 'Brown Neurotech homepage with a brain made of glowing blue, pink, and violet dots on black',
     },
-    links: [
-      { label: 'View the code', href: 'https://example.com', icon: 'github' },
-      { label: 'Try the demo', href: 'https://example.com', icon: 'external' },
-    ],
+    link: {
+      label: 'Visit Brown Neurotech',
+      href: 'https://brownneurotech.org/',
+    },
   },
   {
-    title: 'Second project',
-    description: 'One or two sentences on what it does and why you made it.',
+    title: 'Brain Storm 2027',
+    backdrop: 'snow',
+    category: 'Web design',
+    description: 'A hackathon site concept for Precision Neuroscience.',
+    detail:
+      'I built the site around a snow-covered brain for the February hackathon in Boston. Visitors can turn the snowfall on and off, compare the two challenge tracks, and add the weekend schedule to their calendars.',
     media: {
       type: 'image',
-      src: '/media/projects/hackatbrown.png',
-      alt: 'Hack@Brown project cover',
+      src: '/media/projects/brain-storm-2027.jpg',
+      alt: 'Precision Neuroscience’s Brain Storm landing page with a giant snow brain and two snowmen',
     },
-    links: [
-      { label: 'View the code', href: 'https://example.com', icon: 'github' },
-    ],
-  },
-  {
-    title: 'Third project',
-    description: 'One or two sentences on what it does and why you made it.',
-    media: {
-      type: 'image',
-      src: '/media/projects/brownneurotech.png',
-      alt: 'GoStop project cover',
+    link: {
+      label: 'Explore the concept',
+      href: 'https://heewonseo7.github.io/brain-storm-2027/',
     },
-    links: [
-      { label: 'View the code', href: 'https://example.com', icon: 'github' },
-    ],
-  },
-  {
-    title: 'Fourth project',
-    description: 'One or two sentences on what it does and why you made it.',
-    media: {
-      type: 'image',
-      src: '/media/projects/gostop.webp',
-      alt: 'GoStop project cover',
-    },
-    links: [
-      { label: 'View the code', href: 'https://example.com', icon: 'github' },
-    ],
   },
 ];

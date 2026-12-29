@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="440" viewBox="0 0 720 440" role="img" aria-labelledby="title">
+<title id="title">Conceptual multi-channel neural signal pipeline</title>
+<rect width="720" height="440" fill="#f8faf9"/>
+<g font-family="Arial,sans-serif" fill="#273c40"><text x="30" y="41" font-size="21" font-weight="600">Real-time neural signal simulation</text><text x="30" y="61" font-size="11" fill="#627278">Illustrative signals • not recorded data</text></g>
+<path d="M24 76h672M24 376h672" stroke="#dce4df"/>
+<rect x="30" y="100" width="398" height="246" rx="6" fill="white" stroke="#c3d1cc"/>
+<g stroke="#e4e9e6"><path d="M70 124v196M145 124v196M220 124v196M295 124v196M370 124v196M52 166h350M52 216h350M52 266h350M52 316h350"/></g>
+<g stroke="#376b91" stroke-width="1.5" fill="none" stroke-linejoin="round">
+<path d="m55 161 9-2 8 3 7-5 8 2 6-14 5 32 7-18 14 3 7-5 9 4 8-2 9 5 6-27 5 53 5-34 10 7 11-5 14 4 12-6 10 2 8-19 4 38 7-23 12 3 9-2 8 5 10-5 12 3 8-13 5 25 7-15 9 5 13-4 10 2 10-1"/>
+<path d="m55 210 8 4 10-3 9 2 11-6 8 18 6-35 6 22 9 2 10-3 7 6 12-4 9 2 8-23 7 40 6-18 10-5 9 3 12-4 8 5 12-3 9 2 9-17 6 28 6-13 10 3 12-4 10 4 11-4 11 2 9-15 5 25 8-16 12 5 8-3 10 2 10-1"/>
+<path d="m55 263 10-1 11 4 10-6 10 2 12-4 8 8 9-4 9-12 7 29 7-17 11 3 10-5 12 2 8-4 10 4 10-2 9 3 10 0 7-24 5 43 8-23 12 4 10-3 12 5 10-5 9 3 8-4 9 3 8-18 7 33 8-17 10 3 10-4"/>
+<path d="m55 312 11 3 8-4 12 2 8-3 12 3 10-19 6 35 7-18 12 4 11-3 10 1 7-4 13 2 9-3 9 5 8-2 9-17 7 31 6-15 13 2 9-7 10 5 11-2 8 4 10-3 9-1 9-14 6 28 7-16 9 4 12-3 10 3 8-4"/>
+</g>
+<path d="M438 224h45m-9-7 9 7-9 7" stroke="#526c75" stroke-width="2" fill="none" stroke-linejoin="round"/>
+<g fill="white" stroke="#c3d1cc"><rect x="494" y="111" width="194" height="54" rx="5"/><rect x="494" y="196" width="194" height="54" rx="5"/><rect x="494" y="281" width="194" height="54" rx="5"/></g>
+<g font-family="Arial,sans-serif" text-anchor="middle" fill="#273c40" font-size="15"><text x="591" y="143">Signal generation</text><text x="591" y="228">Streaming pipeline</text><text x="591" y="313">Decoder testing</text></g>
+<path d="M591 168v23m-5-6 5 6 5-6M591 253v23m-5-6 5 6 5-6" stroke="#526c75" stroke-width="1.7" fill="none"/>
+</svg>
